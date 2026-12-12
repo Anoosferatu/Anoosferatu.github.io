@@ -113,6 +113,24 @@
   
   // Parallax hover for project screenshots (skips if reduced motion)
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    const revealTargets = document.querySelectorAll('.section:not(.hero) > .container > *');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealTargets.forEach((target, index) => {
+      target.style.setProperty('--reveal-delay', `${index * 100}ms`);
+      target.classList.add('scroll-reveal');
+      revealObserver.observe(target);
+    });
+  }
+
   if (!prefersReduced) {
     document.querySelectorAll('.media.parallax').forEach((media) => {
       const img = media.querySelector('img.screenshot');
