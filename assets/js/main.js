@@ -122,10 +122,10 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.12, rootMargin: '0px' });
 
     revealTargets.forEach((target, index) => {
-      target.style.setProperty('--reveal-delay', `${index * 100}ms`);
+      target.style.setProperty('--reveal-delay', `${index * 50}ms`);
       target.classList.add('scroll-reveal');
       revealObserver.observe(target);
     });
